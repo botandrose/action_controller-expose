@@ -8,6 +8,7 @@ module ActionController
     # Declares helper-accessible reader methods on the controller.
     #
     #   expose :foo, :bar           # attr_reader + helper_method (controller assigns @foo / @bar)
+    #   expose def foo = ...        # helper_method only; keeps the method as written
     #   expose :foo, -> { ... }     # memoized: first call runs the lambda, later calls return the cached result
     #   expose(:foo) { ... }        # same, with a block
     #
@@ -19,7 +20,7 @@ module ActionController
         define_exposed(names.first, &names.last)
       else
         names.each do |name|
-          attr_reader name
+          attr_reader name unless method_defined?(name, false) || private_method_defined?(name, false)
           helper_method name
         end
       end

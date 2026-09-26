@@ -18,6 +18,13 @@ class CommentsController < ApplicationController
 
   # Or with a block:
   expose(:current_thing) { Thing.find(params[:thing_id]) }
+
+  private
+
+  # Or wrap a method you define yourself (visibility is preserved):
+  expose def task
+    @task ||= Task.find(params[:id])
+  end
 end
 ```
 
